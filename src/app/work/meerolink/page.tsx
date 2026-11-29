@@ -210,33 +210,29 @@ export default function WorkMeeroLinkPage() {
                 <em>Health Report Card.</em>
               </h2>
               <p>
-                Unlike operations coordinators who monitor thousands of plots on
-                wide desktop monitors, a farmer opening the Android app in
-                bright sunlight only wants to answer one question: “How is my
-                farm today, and what must I do next?” Borrowing the familiar
-                visual literacy of a medical lab report card, we designed the
-                <b> Farm Health Card</b> as the shared centrepiece of the
-                experience—engineered to communicate information, urgency, and
-                action at a glance.
+                A farmer opening the Android app in bright sunlight needs one
+                answer: “How is my farm today, and what must I do next?”
+                Borrowing the familiar layout of a medical lab report, we
+                designed the <b>Farm Health Card</b> as the shared centrepiece
+                of the platform—communicating vitals, urgency, and action at a
+                glance.
               </p>
               <ul>
                 <li>
                   <b>Information:</b> Four diagnostic vitals—Weather, Soil
-                  Moisture (centibar reading + plain-language status), Crops
-                  &amp; Produce harvest countdown, and Soil Report due dates—paired
-                  with an overall crop-health percentage bar
+                  Moisture, Harvest Countdown, and Soil Report dates—paired with
+                  an overall crop-health bar
                 </li>
                 <li>
-                  <b>Urgency:</b> Notifications are split into high-priority{" "}
-                  <i>Needs Attention</i> alerts (dry soil probes, pest risks,
-                  overdue lab tests) versus routine <i>Advisory Updates</i>,
-                  preventing alert fatigue
+                  <b>Urgency:</b> Splits high-priority <i>Needs Attention</i>{" "}
+                  alerts (dry soil, pest risk, overdue tests) from routine{" "}
+                  <i>Advisory Updates</i>
                 </li>
                 <li>
-                  <b>Action:</b> Immediate one-tap field actions (
-                  <i>Add Irrigation</i>, <i>Record Spray</i>, and QR-based{" "}
-                  <i>MeeTag</i> harvest traceability) in English, Marathi, and
-                  Hindi—lifting advisory delivery from 64% to 98%
+                  <b>Action:</b> One-tap field actions (<i>Add Irrigation</i>,{" "}
+                  <i>Record Spray</i>, QR <i>MeeTag</i> traceability) in
+                  English, Marathi, and Hindi—lifting advisory delivery from 64%
+                  to 98%
                 </li>
               </ul>
             </div>

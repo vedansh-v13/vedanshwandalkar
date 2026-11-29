@@ -73,13 +73,11 @@ export default function WorkTataCapitalWealthPage() {
             Designing confidence across the <em>investment journey.</em>
           </h1>
           <p className="lede rv d2">
-            Tata Capital Wealth is the wealth management division of Tata
-            Capital, serving high-net-worth individuals across India with 5M+
-            downloads, 600K+ registered users, and a 4.1★ rating. I led the
+            Tata Capital Wealth serves high-net-worth investors across India
+            (5M+ downloads, 600K+ registered users, 4.1★ rating). I led the
             end-to-end UX redesign across five connected workflows—self-serve
-            onboarding, RM-assisted onboarding, portfolio evaluation, fund
-            discovery, and post-investment follow-through—while building a
-            unified design system in parallel.
+            and RM-assisted onboarding, portfolio tracking, fund discovery, and
+            order settlement—while building a unified design system in parallel.
           </p>
           <div className="meta rv">
             <div>
@@ -211,29 +209,25 @@ export default function WorkTataCapitalWealthPage() {
               </h2>
               <p>
                 Regulated KYC cannot be skipped, so we redesigned self-serve
-                onboarding around three anchors at every step: what is being
-                asked, why regulation requires it, and what comes next. For
-                high-net-worth clients who prefer white-glove service, we
-                introduced an RM-assisted path that shifts data entry from the
-                investor to their Relationship Manager—leaving the client to
-                simply review, verify via OTP, and approve.
+                onboarding around three clear anchors: what is asked, why
+                regulation requires it, and what comes next. For HNI clients who
+                prefer white-glove service, an RM-assisted path shifts data
+                entry to their Relationship Manager—so the investor simply
+                reviews and approves via OTP.
               </p>
               <ul>
                 <li>
-                  <b>User problem:</b> Investors dropped off mid-KYC when asked
-                  for PAN, bank details, and risk profiles without knowing why
-                  each step was needed or how many steps remained
+                  <b>User problem:</b> Mid-KYC drop-offs when asked for PAN,
+                  bank details, and risk profiles without step visibility
                 </li>
                 <li>
-                  <b>Design decision (Self-Serve):</b> Added an upfront document
-                  readiness checklist, regulatory rationale microcopy, and
-                  persistent stage progress
+                  <b>Self-Serve flow:</b> Upfront document readiness checklist,
+                  regulatory rationale microcopy, and stage progress
                 </li>
                 <li>
-                  <b>Design decision (RM-Assisted):</b> Let the Relationship
-                  Manager pre-populate application forms from advisory notes so
-                  the investor only reviews and approves via OTP—cutting form
-                  abandonment from 42% to 22%
+                  <b>RM-Assisted flow:</b> Advisor pre-fills application forms
+                  for one-screen OTP review—cutting form abandonment from 42% to
+                  22%
                 </li>
               </ul>
             </div>
@@ -328,29 +322,24 @@ export default function WorkTataCapitalWealthPage() {
               </h2>
               <p>
                 In wealth management, trust is anchored in a real person—not a
-                generic support bot. We elevated the investor’s dedicated
-                Relationship Manager directly onto the portfolio surface while
-                demoting automated help. In Fund Discovery, we replaced four
-                disjointed horizontal tabs with progressive accordions and split
-                the ambiguous “Invest Now” CTA into two explicit actions:
-                One-Time and Start SIP.
+                support bot. We elevated the dedicated Relationship Manager onto
+                the portfolio surface, replaced four disjointed fund tabs with
+                progressive accordions, and split the ambiguous “Invest Now” CTA
+                into explicit One-Time and Start SIP actions.
               </p>
               <ul>
                 <li>
-                  <b>User problem:</b> Critical fund parameters were buried
-                  across four horizontal tabs, and a single “Invest Now” button
-                  forced users to choose between lump-sum and SIP late in the
-                  checkout funnel
+                  <b>User problem:</b> Key fund data was buried across four
+                  horizontal tabs, and a single CTA forced late lump-sum vs. SIP
+                  choices
                 </li>
                 <li>
-                  <b>Design decision (Fund Discovery):</b> Replaced fragmented
-                  tabs with progressive scannable accordions and intent-based
-                  filters, cutting fund search time from 95s to 45s
+                  <b>Fund Discovery:</b> Progressive accordions and intent-based
+                  filters cut fund search time from 95s to 45s
                 </li>
                 <li>
-                  <b>Design decision (Split CTA):</b> Separated the primary
-                  footer into explicit One-Time and Start SIP actions, reducing
-                  SIP setup time from 4.5 minutes to 2.5 minutes
+                  <b>Split CTA:</b> Explicit One-Time and Start SIP footer
+                  actions reduced SIP setup time from 4.5m to 2.5m
                 </li>
               </ul>
             </div>

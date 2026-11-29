@@ -79,28 +79,22 @@ export default function AboutPage() {
             <p className="lede rv">
               Multidisciplinary Designer with 6+ years of experience across
               brand identity, visual communication, digital product design and
-              AI-assisted workflows. I combine visual craft, product thinking
-              and emerging AI technologies to build cohesive visual systems,
-              explore creative possibilities and shape meaningful digital
-              experiences. Experienced in translating business objectives into
-              effective design solutions across consumer brands, e-commerce,
-              enterprise products and AI-powered experiences.
+              AI-assisted workflows—combining visual craft and product thinking
+              to translate business goals into cohesive brand systems and
+              digital experiences.
             </p>
             <p className="lede rv d1">
               As Creative Director at How Iconic Design Studio, I led brand and
-              digital design across six consumer brands—partnering with founders
-              from discovery and creative direction through brand identities,
-              scalable visual systems, packaging, campaigns and
-              conversion-focused Shopify implementations, including ESSDEE, 92
-              Activewear, Andrometiq and Aerele.
+              digital design across six consumer brands—from discovery and
+              identity systems through packaging, campaigns and Shopify
+              storefronts for ESSDEE, 92 Activewear, Andrometiq and Aerele.
             </p>
             <p className="lede rv d2">
-              In parallel, I have led product and UX design for high-scale
-              digital platforms at ScreenRoot, NOCT and Flash Tech—redesigning
-              Tata Capital Wealth’s investment journeys, architecting
-              MeeroLink’s dual-surface agritech platform across 2,400+ tracked
-              farms, and scaling Verizon’s enterprise UCaaS messaging experience
-              and 30+ component design system.
+              In parallel, I led product and UX design at ScreenRoot, NOCT and
+              Flash Tech—redesigning Tata Capital Wealth’s investment journeys,
+              architecting MeeroLink’s dual-surface agritech platform across
+              2,400+ tracked farms, and scaling Verizon’s enterprise UCaaS
+              messaging experience and 30+ component design system.
             </p>
             <div
               className="facts rv d3"

@@ -62,10 +62,9 @@ export default function HomePage() {
           </h1>
           <p className="lede ld l3">
             Multidisciplinary Designer with 6+ years of experience across brand
-            identity, visual communication, digital product design and
-            AI-assisted workflows. I combine visual craft, product thinking and
-            emerging AI technologies to build cohesive visual systems, explore
-            creative possibilities and shape meaningful digital experiences.
+            identity, visual systems and digital product design—combining visual
+            craft, product thinking and AI-assisted workflows to shape cohesive
+            brands and digital experiences.
           </p>
           <div className="actions ld l4">
             <Link className="btn primary" href="/work">
@@ -286,13 +285,10 @@ export default function HomePage() {
               Connecting brand identity with digital <em>product craft.</em>
             </h2>
             <p className="lede rv d2" style={{ marginTop: "24px" }}>
-              Multidisciplinary Designer with 6+ years of experience across
-              brand identity, visual communication, digital product design and
-              AI-assisted workflows. I combine visual craft, product thinking
-              and emerging AI technologies to build cohesive visual systems,
-              explore creative possibilities and shape meaningful digital
-              experiences across consumer brands, e-commerce, enterprise
-              products and AI-powered experiences.
+              From studio creative direction across six consumer brands to UX
+              design for fintech, agritech and enterprise SaaS platforms—I pair
+              brand systems and visual storytelling with research-backed product
+              interfaces.
             </p>
             <div className="facts rv d3">
               <div>

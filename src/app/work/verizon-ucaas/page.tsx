@@ -346,34 +346,26 @@ export default function WorkVerizonUcaasPage() {
                 <em>iterative user testing.</em>
               </h2>
               <p>
-                Across 60+ hours of moderated usability sessions and comparative
-                preference tests across our eight SMB personas, we evaluated
-                competing interaction prototypes for three high-friction
-                workflows: first-time device permission onboarding (FTUX), new
-                message initiation across filtered tabs, and live meeting
-                multitasking while reading or replying to chat threads.
+                Across 60+ hours of moderated usability testing with eight SMB
+                personas, we evaluated competing prototypes for three
+                high-friction workflows: first-time device permissions (FTUX),
+                new message initiation, and live meeting multitasking.
               </p>
               <ul>
                 <li>
-                  <b>75% user preference · Bundled FTUX Permissions:</b> Testing
-                  a single upfront permissions checklist (microphone, camera,
-                  notifications) against contextual mid-call popups showed 75%
-                  of participants preferred completing setup in one predictable
-                  step before their first call
+                  <b>75% preference · Bundled FTUX Permissions:</b> Single
+                  upfront permissions checklist (mic, camera, notifications)
+                  outperformed mid-call popups
                 </li>
                 <li>
-                  <b>68% user preference · Anchored Compose Entry Point:</b>{" "}
-                  Comparing a persistent top-rail Compose button against
-                  tab-specific floating actions showed 68% of participants
-                  started DMs and Channels faster from a single anchored
-                  location
+                  <b>68% preference · Anchored Compose Button:</b> Persistent
+                  top-rail Compose entry point beat tab-specific floating
+                  actions for starting DMs and Channels
                 </li>
                 <li>
-                  <b>73% user preference · Essential Multitasking Controls:</b>{" "}
-                  When users navigated to Messaging during an active video
-                  meeting, 73% preferred a compact floating window restricted to
-                  essential controls (mute, camera, end call) so chat threads
-                  remained unobstructed
+                  <b>73% preference · Compact Meeting Multitasking:</b> Floating
+                  mini-window limited to essential controls (mute, camera, end
+                  call) kept chat threads unobstructed
                 </li>
               </ul>
             </div>
