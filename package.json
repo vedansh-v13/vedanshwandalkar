@@ -1,17 +1,17 @@
 {
-  "name": "ai-website-clone-template",
-  "version": "0.6.2",
+  "name": "vedanshwandalkar-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "description": "Clone any website into a clean, modern Next.js codebase using AI coding agents",
-  "author": "JCodesMore",
+  "description": "Vedansh Wandalkar — Multidisciplinary Designer Portfolio (Brand & Visual Design · Digital Experiences · Product Design)",
+  "author": "Vedansh Wandalkar",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template.git"
+    "url": "https://github.com/vedansh-v13/vedanshwandalkar.git"
   },
-  "homepage": "https://github.com/JCodesMore/ai-website-cloner-template",
+  "homepage": "https://github.com/vedansh-v13/vedanshwandalkar",
   "bugs": {
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template/issues"
+    "url": "https://github.com/vedansh-v13/vedanshwandalkar/issues"
   },
   "keywords": [
     "claude-code",
@@ -27,8 +27,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
