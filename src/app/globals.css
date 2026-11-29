@@ -150,7 +150,8 @@ p{max-width:64ch}
 .marks .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding:26px 0}
 .marks .rail{display:flex;gap:56px;align-items:center;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marks .track{display:flex;gap:56px;align-items:center;animation:marq 34s linear infinite;flex:none}
-.marks .track img{width:auto;opacity:.78;flex:none}
+.marks .track img{width:auto;object-fit:contain;opacity:.78;flex:none;transition:opacity .25s var(--ease)}
+.marks .track img:hover{opacity:1}
 .marks .track img.tall{height:40px}
 .marks .track span{font-family:var(--serif);font-size:24px;letter-spacing:-.01em;opacity:.78;white-space:nowrap;flex:none;color:var(--ink)}
 @keyframes marq{to{transform:translateX(calc(-100% - 56px))}}

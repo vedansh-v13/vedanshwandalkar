@@ -14,11 +14,11 @@ export interface WorkCardItem {
 }
 
 export interface BrandMarkItem {
-  src?: string;
+  src: string;
   alt: string;
-  width?: number;
-  height?: number;
-  label?: string;
+  width: number;
+  height: number;
+  offsetY?: number;
 }
 
 export interface ProofItem {
@@ -58,31 +58,48 @@ export interface TimelineItem {
 export const BRAND_MARKS: BrandMarkItem[] = [
   {
     src: "/assets/marks/essdee.webp",
-    alt: "ESSDEE wordmark",
+    alt: "ESSDEE logo",
     width: 168,
     height: 26,
   },
   {
     src: "/assets/marks/92.webp",
-    alt: "92 Activewear monogram",
+    alt: "92 Activewear logo",
     width: 47,
     height: 34,
   },
   {
     src: "/assets/marks/aerele.webp",
-    alt: "Aerele brand mark",
+    alt: "Aerele logo",
     width: 89,
     height: 27,
   },
   {
     src: "/assets/marks/andrometiq.webp",
-    alt: "Andrometiq brand mark",
+    alt: "Andrometiq logo",
     width: 103,
     height: 27,
   },
-  { alt: "Tata Capital Wealth", label: "Tata Capital Wealth" },
-  { alt: "MeeroLink", label: "MeeroLink" },
-  { alt: "Verizon UCaaS", label: "Verizon UCaaS" },
+  {
+    src: "/assets/marks/tata-capital.png",
+    alt: "Tata Capital logo",
+    width: 158,
+    height: 17,
+  },
+  {
+    src: "/assets/marks/meerolabs.png",
+    alt: "MeeroLabs logo",
+    width: 78,
+    height: 38,
+    offsetY: -2,
+  },
+  {
+    src: "/assets/marks/verizon.png",
+    alt: "Verizon logo",
+    width: 83,
+    height: 22,
+    offsetY: -1,
+  },
 ];
 
 export const PROOF_ITEMS: ProofItem[] = [

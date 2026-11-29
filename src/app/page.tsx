@@ -98,42 +98,46 @@ export default function HomePage() {
           <div className="lbl">Selected work</div>
           <div className="rail">
             <div className="track">
-              {BRAND_MARKS.map((mark) =>
-                mark.src ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    key={mark.alt}
-                    src={mark.src}
-                    alt={mark.alt}
-                    width={mark.width}
-                    height={mark.height}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ height: `${mark.height}px` }}
-                  />
-                ) : (
-                  <span key={mark.alt}>{mark.label}</span>
-                )
-              )}
+              {BRAND_MARKS.map((mark) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  key={mark.alt}
+                  src={mark.src}
+                  alt={mark.alt}
+                  width={mark.width}
+                  height={mark.height}
+                  loading="eager"
+                  decoding="async"
+                  style={{
+                    height: `${mark.height}px`,
+                    width: `${mark.width}px`,
+                    transform: mark.offsetY
+                      ? `translateY(${mark.offsetY}px)`
+                      : undefined,
+                  }}
+                />
+              ))}
             </div>
             <div className="track" aria-hidden="true">
-              {BRAND_MARKS.map((mark) =>
-                mark.src ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    key={`dup-${mark.alt}`}
-                    src={mark.src}
-                    alt=""
-                    width={mark.width}
-                    height={mark.height}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ height: `${mark.height}px` }}
-                  />
-                ) : (
-                  <span key={`dup-${mark.alt}`}>{mark.label}</span>
-                )
-              )}
+              {BRAND_MARKS.map((mark) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  key={`dup-${mark.alt}`}
+                  src={mark.src}
+                  alt=""
+                  width={mark.width}
+                  height={mark.height}
+                  loading="eager"
+                  decoding="async"
+                  style={{
+                    height: `${mark.height}px`,
+                    width: `${mark.width}px`,
+                    transform: mark.offsetY
+                      ? `translateY(${mark.offsetY}px)`
+                      : undefined,
+                  }}
+                />
+              ))}
             </div>
           </div>
         </div>
