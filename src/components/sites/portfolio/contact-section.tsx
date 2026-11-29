@@ -27,6 +27,7 @@ export function ContactSection() {
           </a>
           <a
             href="/assets/Vedansh-Wandalkar-CV.pdf"
+            download="Vedansh-Wandalkar-CV.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >

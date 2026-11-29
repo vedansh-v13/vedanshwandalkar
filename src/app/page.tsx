@@ -342,6 +342,7 @@ export default function HomePage() {
               <a
                 className="btn ghost"
                 href="/assets/Vedansh-Wandalkar-CV.pdf"
+                download="Vedansh-Wandalkar-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -380,6 +381,7 @@ export default function HomePage() {
             <a
               className="btn primary rv d2"
               href="/assets/Vedansh-Wandalkar-CV.pdf"
+              download="Vedansh-Wandalkar-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >

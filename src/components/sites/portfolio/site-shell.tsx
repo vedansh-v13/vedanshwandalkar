@@ -1,27 +1,85 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [dockHidden, setDockHidden] = useState(true);
+  const router = useRouter();
+  const pendingCvScrollRef = useRef(false);
+
+  const scrollToCvSection = useCallback(
+    (behavior: ScrollBehavior = "smooth") => {
+      const scrollNow = (scrollBehavior: ScrollBehavior) => {
+        const cvEl = document.getElementById("cv");
+        if (!cvEl) return false;
+
+        // Reveal all elements inside #cv and nearby sections so there is no blank unrevealed space
+        document.querySelectorAll("#cv .rv:not(.in)").forEach((el) => {
+          el.classList.add("in");
+        });
+
+        const rect = cvEl.getBoundingClientRect();
+        const targetTop = Math.max(0, window.scrollY + rect.top);
+        try {
+          window.scrollTo({
+            top: targetTop,
+            left: 0,
+            behavior: scrollBehavior,
+          });
+        } catch {
+          window.scrollTo(0, targetTop);
+        }
+        return true;
+      };
+
+      requestAnimationFrame(() => {
+        scrollNow(behavior);
+
+        // When arriving on /#cv, #journey above #cv calculates its pinned height after mount.
+        // Re-align once layout settles so #cv is always in the viewport.
+        if (behavior !== "smooth") {
+          setTimeout(() => scrollNow("instant" as ScrollBehavior), 90);
+          setTimeout(() => scrollNow("instant" as ScrollBehavior), 260);
+        } else {
+          setTimeout(() => {
+            const cvEl = document.getElementById("cv");
+            if (!cvEl) return;
+            const rect = cvEl.getBoundingClientRect();
+            if (Math.abs(rect.top) > 64) {
+              scrollNow("smooth");
+            }
+          }, 550);
+        }
+      });
+    },
+    []
+  );
 
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
     html.classList.add("js");
+    html.classList.remove("smooth");
     body.classList.remove("leaving");
-    requestAnimationFrame(() => {
-      body.classList.add("ready");
-    });
+    body.classList.add("ready");
 
     const rm =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!window.location.hash) {
+    const shouldScrollToCv =
+      pendingCvScrollRef.current ||
+      (pathname === "/" && window.location.hash === "#cv");
+
+    if (shouldScrollToCv && pathname === "/") {
+      pendingCvScrollRef.current = false;
+      if (window.location.hash !== "#cv") {
+        window.history.replaceState(null, "", "/#cv");
+      }
+      scrollToCvSection("instant" as ScrollBehavior);
+    } else if (!window.location.hash) {
       try {
         window.scrollTo({
           top: 0,
@@ -35,7 +93,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
     const timer = setTimeout(() => {
       html.classList.add("smooth");
-    }, 150);
+    }, 300);
 
     // Reveal observer (.rv)
     let io: IntersectionObserver | null = null;
@@ -82,26 +140,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       observeRevealElements();
     }
 
-    // Floating dock observer: hidden while .hero, .cs-hero, or .nf is on screen (> 0.35 ratio)
-    const hero = document.querySelector(".hero, .cs-hero, .nf");
-    let dio: IntersectionObserver | null = null;
-    let rafId: number | null = null;
-    if (hero && "IntersectionObserver" in window) {
-      dio = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          if (entry) {
-            setDockHidden(
-              entry.isIntersecting && entry.intersectionRatio > 0.35
-            );
-          }
-        },
-        { threshold: [0, 0.35, 0.6] }
-      );
-      dio.observe(hero);
-    } else {
-      rafId = requestAnimationFrame(() => setDockHidden(false));
-    }
+    // Handle browser back/forward hash changes (e.g., navigating to /#cv)
+    const onHashChange = () => {
+      if (window.location.pathname === "/" && window.location.hash === "#cv") {
+        scrollToCvSection(rm ? "auto" : "smooth");
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
 
     // Autoplay videos in view after initial paint settles
     const videos = Array.from(
@@ -139,21 +184,44 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
     return () => {
       clearTimeout(timer);
+      window.removeEventListener("hashchange", onHashChange);
       videoTimers.forEach((vt) => clearTimeout(vt));
-      if (rafId !== null) cancelAnimationFrame(rafId);
       io?.disconnect();
       mo?.disconnect();
-      dio?.disconnect();
       videoObservers.forEach((vo) => vo.disconnect());
     };
-  }, [pathname]);
+  }, [pathname, scrollToCvSection]);
+
+  const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    document.documentElement.classList.remove("smooth");
+    if (pathname === "/about") {
+      e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/about");
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleCvClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (pathname === "/") {
+      if (window.location.hash !== "#cv") {
+        window.history.pushState(null, "", "/#cv");
+      }
+      scrollToCvSection("smooth");
+    } else {
+      pendingCvScrollRef.current = true;
+      document.documentElement.classList.remove("smooth");
+      router.push("/#cv", { scroll: false });
+    }
+  };
 
   const isHomeActive = pathname === "/";
   const isWorkActive = pathname.startsWith("/work");
   const isAboutActive = pathname === "/about";
   const mailtoHref =
     "mailto:vedansh.wandalkar@gmail.com?subject=Project%20Enquiry%20%E2%80%94%20Vedansh%20Wandalkar";
-  const cvHref = pathname === "/about" ? "#cv" : "/#cv";
 
   return (
     <>
@@ -168,20 +236,32 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           Get in touch
         </a>
       </header>
-      <nav
-        className={`dock${dockHidden ? " hidden" : ""}`}
-        aria-label="Primary navigation"
-      >
-        <Link href="/" aria-current={isHomeActive ? "page" : undefined}>
+      <nav className="dock" aria-label="Primary navigation">
+        <Link
+          href="/"
+          prefetch={true}
+          aria-current={isHomeActive ? "page" : undefined}
+        >
           Home
         </Link>
-        <Link href="/work" aria-current={isWorkActive ? "page" : undefined}>
+        <Link
+          href="/work"
+          prefetch={true}
+          aria-current={isWorkActive ? "page" : undefined}
+        >
           Work
         </Link>
-        <Link href="/about" aria-current={isAboutActive ? "page" : undefined}>
+        <Link
+          href="/about"
+          prefetch={true}
+          aria-current={isAboutActive ? "page" : undefined}
+          onClick={handleAboutClick}
+        >
           About
         </Link>
-        <Link href={cvHref}>CV</Link>
+        <Link href="/#cv" prefetch={true} onClick={handleCvClick}>
+          CV
+        </Link>
         <a className="go" href={mailtoHref} aria-label="Get in touch via email">
           <span>Get in touch</span>
           <svg
@@ -213,10 +293,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </a>
             <a
               href="/assets/Vedansh-Wandalkar-CV.pdf"
+              download="Vedansh-Wandalkar-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              CV (PDF)
+              Download CV (PDF)
             </a>
           </div>
         </div>

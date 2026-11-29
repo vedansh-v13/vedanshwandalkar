@@ -152,6 +152,37 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
+            <div
+              style={{
+                marginTop: "12px",
+                display: "flex",
+                gap: "12px",
+                flexWrap: "wrap",
+              }}
+              className="rv d4"
+            >
+              <a
+                className="btn primary"
+                href="/assets/Vedansh-Wandalkar-CV.pdf"
+                download="Vedansh-Wandalkar-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download CV (PDF){" "}
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 4v12M6 10l6 6 6-6M4 20h16" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -193,6 +224,7 @@ export default function AboutPage() {
             <a
               className="btn primary rv d2"
               href="/assets/Vedansh-Wandalkar-CV.pdf"
+              download="Vedansh-Wandalkar-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >

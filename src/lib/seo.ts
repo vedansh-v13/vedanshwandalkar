@@ -12,7 +12,7 @@ const rawConfiguredUrl =
 export const IS_PRODUCTION_URL_CONFIGURED = Boolean(rawConfiguredUrl);
 
 export function getSiteUrl(): string {
-  const base = rawConfiguredUrl || "http://localhost:3000";
+  const base = rawConfiguredUrl || "https://vedanshwandalkar.netlify.app";
   return base.replace(/\/+$/, "");
 }
 
