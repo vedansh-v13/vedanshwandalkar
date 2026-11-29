@@ -53,18 +53,13 @@ export default function HomePage() {
         <div className="veil" />
         <Aurora />
         <div className="wrap inner">
-          <div className="eyebrow ld l1">
-            Multidisciplinary Designer · Brand &amp; Visual Design · Digital
-            Experiences · Product Design
-          </div>
+          <div className="eyebrow ld l1">BRAND · VISUAL · PRODUCT</div>
           <h1 className="h1 ld l2">
-            Shaping brands, visual systems and digital <em>experiences.</em>
+            Designing how ideas look, feel and <em>work.</em>
           </h1>
           <p className="lede ld l3">
-            Multidisciplinary Designer with 6+ years of experience across brand
-            identity, visual systems and digital product design—combining visual
-            craft, product thinking and AI-assisted workflows to shape cohesive
-            brands and digital experiences.
+            I bring together visual storytelling, brand thinking and product
+            design to turn ideas into cohesive, meaningful experiences.
           </p>
           <div className="actions ld l4">
             <Link className="btn primary" href="/work">

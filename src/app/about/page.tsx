@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Aurora } from "@/components/sites/portfolio/aurora";
-import { CapabilitiesAccordion } from "@/components/sites/portfolio/capabilities-accordion";
 import { ContactSection } from "@/components/sites/portfolio/contact-section";
 import { JsonLd } from "@/components/sites/portfolio/json-ld";
 import { CV_TIMELINE } from "@/components/sites/portfolio/data";
@@ -24,6 +23,24 @@ export const metadata: Metadata = buildPageMetadata({
   type: "profile",
 });
 
+const DESIGN_PRINCIPLES = [
+  {
+    num: "01",
+    title: "Curiosity comes first.",
+    body: "I like asking questions, exploring different perspectives and understanding the problem before deciding what the solution should look like.",
+  },
+  {
+    num: "02",
+    title: "Good ideas need good execution.",
+    body: "A strong concept is only the beginning. The details, craft and consistency are what make it work in the real world.",
+  },
+  {
+    num: "03",
+    title: "There's always room to experiment.",
+    body: "I'm interested in new tools, emerging technologies and different ways of working. I enjoy exploring them while keeping the human perspective at the centre.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -38,7 +55,7 @@ export default function AboutPage() {
       />
       <section className="cs-hero dark">
         <Aurora />
-        <div className="wrap grid g5-7" style={{ alignItems: "end" }}>
+        <div className="wrap grid g5-7" style={{ alignItems: "center" }}>
           <div className="portrait rv" style={{ maxWidth: "460px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -56,149 +73,99 @@ export default function AboutPage() {
               <span className="sep" aria-hidden="true">
                 ·
               </span>
-              <span aria-current="page">
-                About · Multidisciplinary Designer
-              </span>
+              <span aria-current="page">About</span>
             </nav>
-            <h1 className="h1 rv d1" style={{ maxWidth: "11ch" }}>
-              Connecting brand identity with digital <em>product craft.</em>
+            <h1 className="h1 rv d1" style={{ maxWidth: "12ch" }}>
+              A little about the person behind the <em>work.</em>
             </h1>
+            <p className="lede rv d2" style={{ marginTop: "24px" }}>
+              I&apos;m Vedansh. My journey through design hasn&apos;t been a
+              straight line. I&apos;ve moved between independent projects,
+              creative studios and product teams, each bringing a different
+              perspective to how I think and work.
+            </p>
+            <p className="lede rv d3" style={{ marginTop: "16px" }}>
+              I&apos;ve worked with different kinds of people, businesses and
+              problems. Somewhere along the way, I realised that I enjoy the
+              variety just as much as the process of figuring things out.
+            </p>
           </div>
         </div>
       </section>
 
-      <section
-        className="section light"
-        style={{ paddingTop: "clamp(48px,6vw,90px)" }}
-      >
+      <section className="section light">
         <div className="wrap grid g4-8">
           <div>
-            <h2 className="eyebrow rv">The story</h2>
+            <div className="eyebrow rv">My journey</div>
+            <h2
+              className="h2 rv d1"
+              style={{ marginTop: "18px", maxWidth: "13ch" }}
+            >
+              A few different worlds, one evolving <em>practice.</em>
+            </h2>
           </div>
           <div className="stack-lg">
             <p className="lede rv">
-              Multidisciplinary Designer with 6+ years of experience across
-              brand identity, visual communication, digital product design and
-              AI-assisted workflows—combining visual craft and product thinking
-              to translate business goals into cohesive brand systems and
-              digital experiences.
+              I started out working on independent projects, learning by doing
+              and figuring things out along the way. That eventually took me
+              into creative studios, where I explored branding, visual identity
+              and art direction.
             </p>
             <p className="lede rv d1">
-              As Creative Director at How Iconic Design Studio, I led brand and
-              digital design across six consumer brands—from discovery and
-              identity systems through packaging, campaigns and Shopify
-              storefronts for ESSDEE, 92 Activewear, Andrometiq and Aerele.
+              Later, working with product teams introduced me to a different
+              side of design: understanding users, solving complex problems and
+              thinking about how things work beyond how they look.
             </p>
             <p className="lede rv d2">
-              In parallel, I led product and UX design at ScreenRoot, NOCT and
-              Flash Tech—redesigning Tata Capital Wealth’s investment journeys,
-              architecting MeeroLink’s dual-surface agritech platform across
-              2,400+ tracked farms, and scaling Verizon’s enterprise UCaaS
-              messaging experience and 30+ component design system.
+              Today, I draw from both worlds. My experience spans consumer
+              brands, enterprise products, e-commerce and digital platforms. I
+              enjoy moving between the big picture and the details that bring an
+              idea together.
             </p>
-            <div
-              className="facts rv d3"
-              style={{ gap: "26px 40px", lineHeight: 1.5 }}
-            >
-              <div>
-                <div className="k">Positioning</div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  Multidisciplinary Designer · Brand &amp; Visual Design ·
-                  Digital Experiences · Product Design
-                </div>
-              </div>
-              <div>
-                <div className="k">Areas of Expertise</div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  Brand Identity &amp; Visual Systems · Graphic &amp; Marketing
-                  Design · Creative &amp; Art Direction · Product &amp; UX
-                  Design · Design Systems &amp; Prototyping · AI-assisted Design
-                  Workflows
-                </div>
-              </div>
-              <div>
-                <div className="k">Design &amp; Web Tools</div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  Figma · Adobe Illustrator · Adobe Photoshop · Shopify ·
-                  Webflow
-                </div>
-              </div>
-              <div>
-                <div className="k">AI &amp; Creative Technology</div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  Claude · ChatGPT · Gemini · Ideogram · Higgsfield · Cursor ·
-                  Antigravity
-                </div>
-              </div>
-              <div>
-                <div className="k">
-                  Selected Brand &amp; Visual Projects (2024–2026)
-                </div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  ESSDEE · 92 Activewear · Andrometiq · Aerele
-                </div>
-              </div>
-              <div>
-                <div className="k">Education</div>
-                <div className="v" style={{ marginTop: "8px" }}>
-                  Bachelor of Computer Applications (BCA) · Himalayan University
-                  (2018 – 2021)
-                </div>
-              </div>
-            </div>
-            <div
-              style={{
-                marginTop: "12px",
-                display: "flex",
-                gap: "12px",
-                flexWrap: "wrap",
-              }}
-              className="rv d4"
-            >
-              <a
-                className="btn primary"
-                href="/assets/Vedansh-Wandalkar-CV.pdf"
-                download="Vedansh-Wandalkar-CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download CV (PDF){" "}
-                <svg
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 4v12M6 10l6 6 6-6M4 20h16" />
-                </svg>
-              </a>
-            </div>
           </div>
         </div>
       </section>
 
       <section className="section dark">
         <div className="wrap">
-          <div
-            className="grid g5-7"
-            style={{ marginBottom: "48px", alignItems: "end" }}
+          <div className="eyebrow rv">How I see design</div>
+          <h2
+            className="h2 rv d1"
+            style={{ margin: "18px 0 36px", maxWidth: "16ch" }}
           >
-            <div>
-              <div className="eyebrow rv">How I work</div>
-              <h2 className="h2 rv d1" style={{ marginTop: "18px" }}>
-                Eight capabilities, one <em>practice.</em>
-              </h2>
-            </div>
-            <p className="lede rv d2">
-              Bridging visual identity, brand communication, physical packaging,
-              and interactive digital products.
-            </p>
+            Three principles that guide how I <em>work.</em>
+          </h2>
+          <div className="quotes">
+            {DESIGN_PRINCIPLES.map((item, idx) => (
+              <div
+                key={item.num}
+                className={`q rv${idx > 0 ? ` d${idx}` : ""}`}
+                style={{ minHeight: "auto", gap: "16px" }}
+              >
+                <div
+                  className="eyebrow nl"
+                  style={{ color: "var(--brass-2)", letterSpacing: ".18em" }}
+                >
+                  {item.num} — Principle
+                </div>
+                <h3
+                  className="h4"
+                  style={{ fontSize: "clamp(22px, 2vw, 27px)" }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: "15.5px",
+                    lineHeight: 1.6,
+                    color: "var(--ink-2)",
+                  }}
+                >
+                  {item.body}
+                </p>
+              </div>
+            ))}
           </div>
-          <CapabilitiesAccordion />
         </div>
       </section>
 
@@ -248,6 +215,51 @@ export default function AboutPage() {
                 <div className="desc">{item.desc}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tight dark">
+        <div className="wrap">
+          <div className="eyebrow rv">Tools &amp; workflows</div>
+          <h2
+            className="h2 rv d1"
+            style={{ marginTop: "18px", maxWidth: "16ch" }}
+          >
+            What I use day to <em>day.</em>
+          </h2>
+          <div
+            className="facts rv d2"
+            style={{ gap: "24px 40px", lineHeight: 1.5 }}
+          >
+            <div>
+              <div className="k">Disciplines</div>
+              <div className="v" style={{ marginTop: "8px" }}>
+                Brand Identity &amp; Visual Systems · Graphic &amp; Marketing
+                Design · Creative &amp; Art Direction · Product &amp; UX Design
+                · Design Systems &amp; Prototyping · AI-assisted Workflows
+              </div>
+            </div>
+            <div>
+              <div className="k">Design &amp; Web Tools</div>
+              <div className="v" style={{ marginTop: "8px" }}>
+                Figma · Adobe Illustrator · Adobe Photoshop · Shopify · Webflow
+              </div>
+            </div>
+            <div>
+              <div className="k">AI &amp; Creative Technology</div>
+              <div className="v" style={{ marginTop: "8px" }}>
+                Claude · ChatGPT · Gemini · Ideogram · Higgsfield · Cursor ·
+                Antigravity
+              </div>
+            </div>
+            <div>
+              <div className="k">Education</div>
+              <div className="v" style={{ marginTop: "8px" }}>
+                Bachelor of Computer Applications (BCA) · Himalayan University
+                (2018 – 2021)
+              </div>
+            </div>
           </div>
         </div>
       </section>
